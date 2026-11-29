@@ -23,7 +23,7 @@ To build this mod, make sure you have the following tools installed:
 
 ### Steps:
 ```bash
-git clone https://github.com/covernts/CustomWraithCodes
+git clone https://github.com/Mr-Argentina/CustomWraithCodesRevived
 cd CustomWraithCodes
 geode build
 ```
