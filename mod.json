@@ -1,0 +1,48 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "mr_argentina.custom_wraith_codes",
+	"name": "Custom Wraith Codes",
+	"version": "v1.3.0",
+	"developers": "["covernts", "Mr Argentina]",
+	"description": "Add custom codes to The Wraith.",
+	"links": {
+		"source": "https://github.com/Mr-Argentina/CustomWraithCodesRevived"
+	},
+	"settings": {
+		"reward-type": {
+			"type": "string",
+			"name": "Reward Type",
+			"default": "Orbs",
+			"one-of": ["Orbs", "Keys", "Diamonds", "Gold Keys"],
+			"description": "The type of reward given."
+		},
+		"reward-amount": {
+			"type": "int",
+			"name": "Amount",
+			"default": 1,
+			"description": "The amount of the specified reward type."
+		},
+		"code": {
+			"type": "string",
+			"name": "Code",
+			"default": "kale",
+			"filter": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ",
+			"description": "The code to enter in the vault."
+		},
+		"safe-mode": {
+			"type": "bool",
+			"name": "Safe Mode",
+			"default": true,
+			"description": "Disables the anticheat bypass (Disable it if you want a ban as a gift)."
+		}
+	},
+	"tags": ["offline", "joke", "cheat"]
+}
+s": ["offline", "joke", "cheat"]
+}
