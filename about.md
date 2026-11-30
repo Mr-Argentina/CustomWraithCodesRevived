@@ -21,8 +21,9 @@ A: Open the mod settings. All customization options are available there.
 A: Not yet! Support for multiple codes will be added in a future update.  
 
 **Q: Can I reward an icon?**  
-A: At the moment, you can only reward **gold keys**, **demon keys**, **diamonds**, and **orbs**. Icon rewards are planned for a future update.  
+A: At the moment, you can only reward **gold keys**, **demon keys**, **diamonds**, and **orbs**. Icon rewards are planned for a future update (the update won't be coming btw).  
 
 ### Credits & Notes
 - Original mod created by **covernts**. Ported to Geometry Dash 2.2091 (Geode 6.1.0) by **Mr Argentina**.
+
 - **Android Note:** Due to a known Geode 6.1.0 bug on GD 2.2091, the keyboard may close after typing each letter in mod settings. Copying and pasting the full code is recommended.
