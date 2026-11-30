@@ -137,7 +137,7 @@ class $modify(CustomWraithCodes, SecretLayer5) {
 
 class $modify(UpdateCheckerMenuLayer, MenuLayer) {
     struct Fields {
-        EventListener<web::WebTask> m_listener;
+        async::TaskHolder<web::WebResponse> m_listener;
     };
 
     bool init() {
@@ -147,11 +147,15 @@ class $modify(UpdateCheckerMenuLayer, MenuLayer) {
         if (checked) return true;
         checked = true;
 
-        m_fields->m_listener.bind([](web::WebTask::Event* e) {
-            if (web::WebResponse* res = e->getValue()) {
-                if (!res->ok()) return;
+        auto req = web::WebRequest();
+        req.userAgent("CustomWraithCodesRevived");
 
-                auto jsonRes = res->json();
+        m_fields->m_listener.spawn(
+            req.get("https://api.github.com/repos/Mr-Argentina/CustomWraithCodesRevived/releases/latest"),
+            [](web::WebResponse res) {
+                if (!res.ok()) return;
+
+                auto jsonRes = res.json();
                 if (!jsonRes) return;
                 auto json = jsonRes.unwrap();
 
@@ -173,11 +177,7 @@ class $modify(UpdateCheckerMenuLayer, MenuLayer) {
                     }
                 }
             }
-        });
-
-        auto req = web::WebRequest();
-        req.userAgent("CustomWraithCodesRevived");
-        m_fields->m_listener.setFilter(req.get("https://api.github.com/repos/Mr-Argentina/CustomWraithCodesRevived/releases/latest"));
+        );
 
         return true;
     }
