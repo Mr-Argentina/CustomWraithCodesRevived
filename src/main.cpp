@@ -1,7 +1,9 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/SecretLayer5.hpp>
 #include <Geode/modify/GameStatsManager.hpp>
+#include <Geode/modify/MenuLayer.hpp>
 #include <Geode/utils/string.hpp>
+#include <Geode/utils/web.hpp>
 
 using namespace geode::prelude;
 using namespace cocos2d;
@@ -131,4 +133,52 @@ class $modify(CustomWraithCodes, SecretLayer5) {
 			FLAlertLayer::create("Error", "There was an error processing your reward.", "OK")->show();
 		}
 	}
+};
+
+class $modify(UpdateCheckerMenuLayer, MenuLayer) {
+    struct Fields {
+        EventListener<web::WebTask> m_listener;
+    };
+
+    bool init() {
+        if (!MenuLayer::init()) return false;
+
+        static bool checked = false;
+        if (checked) return true;
+        checked = true;
+
+        m_fields->m_listener.bind([](web::WebTask::Event* e) {
+            if (web::WebResponse* res = e->getValue()) {
+                if (!res->ok()) return;
+
+                auto jsonRes = res->json();
+                if (!jsonRes) return;
+                auto json = jsonRes.unwrap();
+
+                auto tagStr = json["tag_name"].asString().unwrapOr("");
+                auto htmlUrl = json["html_url"].asString().unwrapOr("https://github.com/Mr-Argentina/CustomWraithCodesRevived/releases");
+
+                if (auto latestVer = VersionInfo::parse(tagStr)) {
+                    if (latestVer.unwrap() > Mod::get()->getVersion()) {
+                        geode::createQuickPopup(
+                            "Custom Wraith Codes",
+                            fmt::format("A new update (<cg>{}</c>) is available on GitHub!", tagStr),
+                            "Later", "Update",
+                            [htmlUrl](auto, bool btn2) {
+                                if (btn2) {
+                                    web::openLinkInBrowser(htmlUrl);
+                                }
+                            }
+                        );
+                    }
+                }
+            }
+        });
+
+        auto req = web::WebRequest();
+        req.userAgent("CustomWraithCodesRevived");
+        m_fields->m_listener.setFilter(req.get("https://api.github.com"));
+
+        return true;
+    }
 };
