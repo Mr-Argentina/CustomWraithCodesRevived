@@ -24,7 +24,7 @@ To build this mod, make sure you have the following tools installed:
 ### Steps:
 ```bash
 git clone https://github.com/Mr-Argentina/CustomWraithCodesRevived
-cd CustomWraithCodes
+cd CustomWraithCodesRevived
 geode build
 ```
 
