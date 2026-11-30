@@ -177,7 +177,7 @@ class $modify(UpdateCheckerMenuLayer, MenuLayer) {
 
         auto req = web::WebRequest();
         req.userAgent("CustomWraithCodesRevived");
-        m_fields->m_listener.setFilter(req.get("https://api.github.com"));
+        m_fields->m_listener.setFilter(req.get("https://api.github.com/repos/Mr-Argentina/CustomWraithCodesRevived/releases/latest"));
 
         return true;
     }
