@@ -1,3 +1,6 @@
+# 1.4.0
+- Added a automatic update checker that notifies when a new GitHub release is available (the update checker made with AI btw)
+
 # 1.3.0
 - Ported to Geode 6.1.0 and Geometry Dash 2.2091
 - Updates now maintained by Mr Argentina
