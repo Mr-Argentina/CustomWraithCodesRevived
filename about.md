@@ -18,7 +18,7 @@ Enough with RobTop's stupid codes! **Custom Wraith Codes** allows you to add you
 A: Open the mod settings. All customization options are available there.  
 
 **Q: Can I create more than one code?**  
-A: Not yet! Support for multiple codes will be added in a future update.  
+A: Not yet! Support for multiple codes will be added in a future update (the update won't be coming btw).  
 
 **Q: Can I reward an icon?**  
 A: At the moment, you can only reward **gold keys**, **demon keys**, **diamonds**, and **orbs**. Icon rewards are planned for a future update (the update won't be coming btw).  
